@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Los Kumby Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#D4AF37">
+
+<!-- LIBRERÍAS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="sidebar">
+    <h2>LOS KUMBY</h2>
+
+    <input id="cliente" placeholder="Cliente" oninput="calcular()">
+    <input id="telefono" placeholder="Teléfono" oninput="calcular()">
+
+    <select id="turnos" onchange="calcular()">
+        <option value="2">2 turnos</option>
+        <option value="3">3 turnos</option>
+        <option value="4">4 turnos</option>
+        <option value="5">5 turnos</option>
+    </select>
+
+    <h4>Extras</h4>
+
+    <div class="extra-item">
+        <input type="checkbox" value="2000" id="audio" onchange="calcular()">
+        <span>Audio Profesional</span>
+        <span class="precio">$2,000</span>
+    </div>
+
+    <div class="extra-item">
+        <input type="checkbox" value="1500" onchange="calcular()">
+        <span>Iluminación</span>
+        <span class="precio">$1,500</span>
+    </div>
+
+    <div class="extra-item">
+        <input type="checkbox" value="2500" onchange="calcular()">
+        <span>DJ</span>
+        <span class="precio">$2,500</span>
+    </div>
+
+    <div class="extra-item">
+        <input type="checkbox" value="1000" onchange="calcular()">
+        <span>Transporte</span>
+        <span class="precio">$1,000</span>
+    </div>
+
+    <select id="produccion" onchange="calcular()">
+        <option value="0">No aplica</option>
+        <option value="15000">Básico</option>
+        <option value="20000">Medio</option>
+        <option value="25000">Alto</option>
+    </select>
+
+    <button onclick="calcular()">Calcular</button>
+    <button onclick="generarPDF()">Generar PDF</button>
+    <button onclick="enviarWhats()">WhatsApp</button>
+
+    <!-- 🔥 SISTEMA -->
+    <button onclick="guardarSistema()">Guardar Cotización</button>
+    <button onclick="verHistorial()">Historial</button>
+    <button onclick="verDashboard()">Dashboard</button>
+</div>
+
+<div class="preview" id="pdf">
+
+<div class="header">
+    <img src="logo.png" class="logo">
+    <h1 class="titulo">GRUPO LOS KUMBY</h1>
+    <p class="subtitulo">"Los que te hacen bailar"</p>
+</div>
+
+<div class="contenido">
+
+<p><b>Cliente:</b> <span id="p_cliente"></span></p>
+<p><b>Teléfono:</b> <span id="p_tel"></span></p>
+
+<div class="info">
+<p><b>Turnos:</b> <span id="p_turnos"></span></p>
+<p><b>Total:</b> <span id="p_total"></span></p>
+</div>
+
+<table class="tabla">
+<tr>
+<th>DETALLE</th>
+<th>PRECIO</th>
+<th>SERVICIO</th>
+</tr>
+
+<tr>
+<td>Turnos Cotizados (Más descansos y batucada con DJ)</td>
+<td id="p_total_tabla"></td>
+<td>Grupo 100% en vivo</td>
+</tr>
+</table>
+
+<div id="audio_detalle" class="audio-box" style="display:none;">
+<h3>🔊 Audio Incluye:</h3>
+<ul>
+<li>✔ Sistema de sonido profesional</li>
+<li>✔ Consola digital</li>
+<li>✔ Microfonía</li>
+<li>✔ Monitores</li>
+<li>✔ Ingeniero de audio</li>
+</ul>
+</div>
+
+<div id="qr"></div>
+
+<div class="footer">
+<p>📞 (56) 4292 2866</p>
+<p>grupoloskumby@gmail.com</p>
+<p>📍 Ciudad de México</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    background:#0b0b0b;
+}
+
+.app{
+    display:flex;
+}
+
+.sidebar{
+    width:320px;
+    background:#111;
+    padding:20px;
+    color:white;
+    border-right:2px solid gold;
+}
+
+.sidebar input, select{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    background:#1a1a1a;
+    border:1px solid gold;
+    color:white;
+}
+
+.extra-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px;
+    margin:5px 0;
+    background:#1a1a1a;
+}
+
+.precio{
+    color:gold;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:gold;
+    border:none;
+    font-weight:bold;
+}
+
+.preview{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+}
+
+/* 🔥 DOCUMENTO PDF PERFECTO */
+#pdf{
+    width:210mm;
+    min-height:297mm;
+    padding:20mm;
+    background:white;
+    box-sizing:border-box;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    border-bottom:3px solid gold;
+}
+
+.logo{
+    width:320px;
+}
+
+.titulo{
+    font-size:20px;
+    font-weight:bold;
+    color:black;
+}
+
+.subtitulo{
+    color:gold;
+}
+
+.contenido{
+    margin-top:20px;
+}
+
+.info{
+    border:1px solid gold;
+    padding:10px;
+    margin-top:20px;
+}
+
+/* TABLA */
+.tabla{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+.tabla th{
+    background:black;
+    color:gold;
+    padding:10px;
+}
+
+.tabla td{
+    border:1px solid gold;
+    padding:10px;
+}
+
+/* AUDIO */
+.audio-box{
+    margin-top:20px;
+    border:2px solid gold;
+    padding:15px;
+    background:#fff8e1;
+}
+
+/* FOOTER */
+.footer{
+    border-top:3px solid gold;
+    margin-top:30px;
+    text-align:center;
+}
